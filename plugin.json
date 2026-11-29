@@ -1,0 +1,12 @@
+{
+  "name": "context-monitor",
+  "displayName": "Context Monitor",
+  "version": "1.0.0",
+  "description": "Real-time Context & Token Monitor UI for Antigravity showing token breakdown, MCP tools, memory files, connectors, and conversation outputs.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open the Context Monitor panel",
+    "Show my current context window usage",
+    "Inspect loaded MCP tools and memory files"
+  ]
+}
