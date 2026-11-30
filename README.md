@@ -2,6 +2,8 @@
 
 Plugin theo dõi **Context Window**, **MCP Tools / Memory Files**, **Connectors** và **Quota Gemini Models (5h & Weekly)** theo thời gian thực ngay bên trong **Google Antigravity**.
 
+![Antigravity Context Monitor Preview](assets/preview.jpg)
+
 [English version below](#english)
 
 ---
