@@ -130,31 +130,35 @@ function render(snapshot: ContextSnapshot | null) {
 
   const renderQuotaWindow = (
     label: string,
-    pct: number | null,
+    remainingPct: number | null,
     resetIso: string | null
   ) => {
     const countdown = resetIso
       ? formatResetCountdown(resetIso).replace(/^Resets in /, '')
       : '—';
-    const pctText = pct !== null ? `${pct}%` : '—';
-    const barWidth = pct !== null ? Math.max(0, Math.min(100, pct)) : 0;
-    const dotColor =
-      pct === null
+    const usedPct =
+      remainingPct !== null
+        ? Math.max(0, Math.min(100, 100 - remainingPct))
+        : null;
+    const pctText = usedPct !== null ? `${usedPct}% used` : '—';
+    const barWidth = usedPct !== null ? usedPct : 0;
+    const barColor =
+      usedPct === null
         ? '#9ca3af'
-        : pct > 40
-          ? '#34d399'
-          : pct > 15
+        : usedPct >= 90
+          ? '#ef4444'
+          : usedPct >= 75
             ? '#f59e0b'
-            : '#ef4444';
+            : '#2563eb';
 
     return `
       <div class="quota-win-block">
         <div class="quota-win-top">
           <span class="quota-win-label">${label} <span class="quota-win-time">· ${escapeHtml(countdown)}</span></span>
-          <span class="quota-win-pct"><span class="quota-dot" style="background:${dotColor}"></span>${pctText}</span>
+          <span class="quota-win-pct"><span class="quota-dot" style="background:${barColor}"></span>${pctText}</span>
         </div>
         <div class="quota-track">
-          <div class="quota-fill" style="width:${barWidth}%;background:${dotColor}"></div>
+          <div class="quota-fill" style="width:${barWidth}%;background:${barColor}"></div>
         </div>
       </div>
     `;
